@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta name="google-site-verification" content="0f-w7QIf2XfboVh2ECDClurey_7XZ2ZCeJ5SfiLdjC0" />
+    <meta name="google-site-verification" content="0f-w7QIf2XfboVh2ECDClurey_7XZ2ZCeJ5SfiLdjC0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Registration / Contact Form By (Himanshu Kumar Muzaffarpur)HK.Singh publications</title>
+    <title>Registration &amp; Contact Form | HK Singh Publications</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f0ebf8;padding:20px}
@@ -38,18 +38,18 @@ body{background:#f0ebf8;padding:20px}
 <div class="container" id="formBox">
   <div class="header">
     <h1>Registration / Contact Form By (Himanshu Kumar Muzaffarpur)</h1>
-    <p>Web Developer - Book, Website Service & Hiring<br> Student | Web Developer | For Book, Website & Internship/Opportunity</p>
+    <p>Web Developer - Book, Website Service &amp; Hiring<br> Student | Web Developer | For Book, Website &amp; Internship/Opportunity</p>
   </div>
 
   <form id="myForm">
     <div class="box">
       <label>Email <span>*</span></label>
-      <input type="email" name="Email" placeholder="Your email" required>
+      <input type="email" name="Email" placeholder="Your email" autocomplete="email" required>
     </div>
 
     <div class="box">
       <label>Full Name <span>*</span></label>
-      <input type="text" name="Full Name" placeholder="Your answer" required>
+      <input type="text" name="Full Name" placeholder="Your answer" autocomplete="name" required>
     </div>
 
     <div class="box">
@@ -75,12 +75,12 @@ body{background:#f0ebf8;padding:20px}
 
     <div class="box">
       <label>Mobile Number <span>*</span></label>
-      <input type="tel" name="Mobile Number" placeholder="Your answer" required>
+      <input type="tel" name="Mobile Number" placeholder="Your answer" autocomplete="tel" required>
     </div>
 
     <div class="box">
       <label>WhatsApp Number</label>
-      <input type="tel" name="WhatsApp Number" placeholder="Your answer">
+      <input type="tel" name="WhatsApp Number" placeholder="Your answer" autocomplete="tel">
     </div>
 
     <div class="box">
@@ -146,9 +146,9 @@ body{background:#f0ebf8;padding:20px}
   <div class="footer">
     <h3>Connect With Me</h3>
     <a href="mailto:hk955539@gmail.com">📧 Email</a>
-    <a href="https://instagram.com/Royal_himanshu_kumar_1013" target="_blank">📸 Instagram</a>
-    <a href="https://hksinghbookdetailspurchases.netlify.app/" target="_blank">🌐 Website</a>
-    <a href="https://www.linkedin.com/in/himanshu-kumar-2b8418355" target="_blank">💼 LinkedIn</a>
+    <a href="https://instagram.com/Royal_himanshu_kumar_1013" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
+    <a href="https://hksinghbookdetailspurchases.netlify.app/" target="_blank" rel="noopener noreferrer">🌐 Website</a>
+    <a href="https://www.linkedin.com/in/himanshu-kumar-2b8418355" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a>
     <p>© 2026 - Himanshu Kumar Muzaffarpur Bihar | All Rights Reserved</p>
     <p>Disclaimer: By submitting this form, you agree that your information will be used to contact you regarding your request.</p>
     <p>Note: Please ensure that the information provided is accurate and complete. Incomplete or false information may result in delays or rejection of your submission.</p>
@@ -159,7 +159,7 @@ body{background:#f0ebf8;padding:20px}
 <div id="success">
   <h1>Thank You! Your Form Has Been Submitted Successfully.</h1>
   <p>Please Wait, You Will Get A Reply Within 24 Hours.</p>
-  <button class="btn" onclick="location.reload()">Submit Another Response</button>
+  <button type="button" class="btn" onclick="location.reload()">Submit Another Response</button>
 </div>
 
 <script>
@@ -177,7 +177,10 @@ document.getElementById("myForm").addEventListener("submit", function(e){
     headers: { "Content-Type": "application/json", "Accept": "application/json" },
     body: JSON.stringify(Object.fromEntries(formData))
   })
-  .then(function(){
+  .then(function(response){
+    if (!response.ok) {
+      throw new Error("Form submission failed");
+    }
     document.getElementById("formBox").style.display = "none";
     document.getElementById("success").style.display = "block";
     window.scrollTo(0,0);
