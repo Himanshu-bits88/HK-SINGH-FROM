@@ -15,13 +15,14 @@ body{background:#f0ebf8;padding:20px}
 .box{background:#fff;border-radius:8px;padding:25px;margin-bottom:15px}
 .box label{font-size:16px;display:block;margin-bottom:10px}
 .box label span{color:red}
+.box label span[data-en]{color:black;}
 .box input,.box textarea{width:100%;padding:12px;border:none;border-bottom:1px solid #ccc;outline:none;font-size:15px}
 .box input:focus,.box textarea:focus{border-bottom:2px solid #673ab7}
 .radio label{font-size:15px;margin:8px 0;display:flex;align-items:center;gap:10px}
 .radio input{width:18px;height:18px;accent-color:#673ab7}
 .note{font-size:13px;color:#555;margin:15px 0}
 .btn-row{display:flex;justify-content:space-between;align-items:center}
-.submit-btn{background:#673ab7;color:#fff;border:none;padding:10px 28px;border-radius:4px;font-size:15px;cursor:pointer}
+.submit-btn{background:blue;color:#fff;border:none;padding:10px 28px;border-radius:4px;font-size:15px;cursor:pointer}
 .clear-btn{background:none;border:none;color:#673ab7;font-size:15px;cursor:pointer}
 .footer{background:#fff;border-radius:8px;padding:20px;margin-top:15px;text-align:center}
 .footer h3{margin-bottom:12px}
@@ -31,156 +32,176 @@ body{background:#f0ebf8;padding:20px}
 #success h1{font-size:26px;margin-bottom:15px}
 #success p{color:#555;line-height:1.6;font-size:16px}
 #success .btn{display:inline-block;margin-top:25px;background:#673ab7;color:#fff;border:none;padding:12px 28px;border-radius:4px;cursor:pointer;font-size:15px}
+.lang-row{text-align:right;margin-bottom:15px}
+.lang-btn{background:#fff;color:#673ab7;border:2px solid #673ab7;padding:8px 18px;border-radius:4px;font-size:15px;cursor:pointer;margin-left:8px;font-weight:bold}
+.lang-btn.active{background:#673ab7;color:#fff}
 </style>
 </head>
 <body>
 
 <div class="container" id="formBox">
+  <div class="lang-row">
+    <button type="button" class="lang-btn active" id="enBtn" onclick="setLang('en')">English</button>
+    <button type="button" class="lang-btn" id="hiBtn" onclick="setLang('hi')">हिंदी</button>
+  </div>
   <div class="header">
-    <h1>Registration / Contact Form By (Himanshu Kumar Muzaffarpur)</h1>
-    <p>Web Developer - Book, Website Service &amp; Hiring<br> Student | Web Developer | For Book, Website &amp; Internship/Opportunity</p>
+    <h1 data-en="Registration / Contact Form By (Himanshu Kumar Muzaffarpur)" data-hi="पंजीकरण / संपर्क फॉर्म - (हिमांशु कुमार मुजफ्फरपुर)">Registration / Contact Form By (Himanshu Kumar Muzaffarpur)</h1>
+    <p><span data-en="Web Developer - Book, Website Service & Hiring" data-hi="वेब डेवलपर - किताब, वेबसाइट सेवा और नौकरी">Web Developer - Book, Website Service &amp; Hiring</span><br> <span data-en="Student | Web Developer | For Book, Website & Internship/Opportunity" data-hi="छात्र | वेब डेवलपर | किताब, वेबसाइट और इंटर्नशिप/अवसर के लिए">Student | Web Developer | For Book, Website &amp; Internship/Opportunity</span></p>
   </div>
 
   <form id="myForm">
     <div class="box">
-      <label>Email <span>*</span></label>
-      <input type="email" name="Email" placeholder="Your email" autocomplete="email" required>
+      <label><span data-en="Email" data-hi="ईमेल">Email</span> <span>*</span></label>
+      <input type="email" name="Email" placeholder="Your email" data-en-ph="Your email" data-hi-ph="आपका ईमेल" autocomplete="email" required>
     </div>
 
     <div class="box">
-      <label>Full Name <span>*</span></label>
-      <input type="text" name="Full Name" placeholder="Your answer" autocomplete="name" required>
+      <label><span data-en="Full Name" data-hi="पूरा नाम">Full Name</span> <span>*</span></label>
+      <input type="text" name="Full Name" placeholder="Your answer" data-en-ph="Your answer" data-hi-ph="आपका उत्तर" autocomplete="name" required>
     </div>
 
     <div class="box">
-      <label>Who Are You? <span>*</span></label>
+      <label><span data-en="Who Are You?" data-hi="आप कौन हैं?">Who Are You?</span> <span>*</span></label>
       <div class="radio">
-        <label><input type="radio" name="Who Are You" value="Student - I Need Book" required> Student - I Need Book</label>
-        <label><input type="radio" name="Who Are You" value="Client - I Need Website Service"> Client - I Need Website Service</label>
-        <label><input type="radio" name="Who Are You" value="HR / Company - I Want To Hire You"> HR / Company - I Want To Hire You</label>
-        <label><input type="radio" name="Who Are You" value="Other"> Other</label>
+        <label><input type="radio" name="Who Are You" value="Student - I Need Book" required> <span data-en="Student - I Need Book" data-hi="छात्र - मुझे किताब चाहिए">Student - I Need Book</span></label>
+        <label><input type="radio" name="Who Are You" value="Client - I Need Website Service"> <span data-en="Client - I Need Website Service" data-hi="ग्राहक - मुझे वेबसाइट सेवा चाहिए">Client - I Need Website Service</span></label>
+        <label><input type="radio" name="Who Are You" value="HR / Company - I Want To Hire You"> <span data-en="HR / Company - I Want To Hire You" data-hi="HR / कंपनी - मैं आपको नौकरी देना चाहता हूँ">HR / Company - I Want To Hire You</span></label>
+        <label><input type="radio" name="Who Are You" value="Other"> <span data-en="Other" data-hi="अन्य">Other</span></label>
       </div>
     </div>
 
     <div class="box">
-      <label>Category <span>*</span></label>
+      <label><span data-en="Category" data-hi="श्रेणी">Category</span> <span>*</span></label>
       <div class="radio">
-        <label><input type="radio" name="Category" value="Web Developer Book" required> Web Developer Book</label>
-        <label><input type="radio" name="Category" value="1st Semester BCA Book"> 1st Semester BCA Book</label>
-        <label><input type="radio" name="Category" value="Website Service"> Website Service</label>
-        <label><input type="radio" name="Category" value="Hiring / Job / Internship"> Hiring / Job / Internship</label>
-        <label><input type="radio" name="Category" value="Other"> Other</label>
+        <label><input type="radio" name="Category" value="Web Developer Book" required> <span data-en="Web Developer Book" data-hi="वेब डेवलपर किताब">Web Developer Book</span></label>
+        <label><input type="radio" name="Category" value="1st Semester BCA Book"> <span data-en="1st Semester BCA Book" data-hi="पहला सेमेस्टर BCA किताब">1st Semester BCA Book</span></label>
+        <label><input type="radio" name="Category" value="Website Service"> <span data-en="Website Service" data-hi="वेबसाइट सेवा">Website Service</span></label>
+        <label><input type="radio" name="Category" value="Hiring / Job / Internship"> <span data-en="Hiring / Job / Internship" data-hi="नौकरी / जॉब / इंटर्नशिप">Hiring / Job / Internship</span></label>
+        <label><input type="radio" name="Category" value="Other"> <span data-en="Other" data-hi="अन्य">Other</span></label>
       </div>
     </div>
 
     <div class="box">
-      <label>All Price Details <span>*</span></label>
+      <label><span data-en="All Price Details" data-hi="सभी कीमत की जानकारी">All Price Details</span> <span>*</span></label>
       <div class="radio">
-        <label><input type="radio" name="All Price Details" value="1 Book Price" required> 1 Book ₹250 | Offer Me ₹150 </label>
-        <label><input type="radio" name="All Price Details" value="2 Book Price" required> 2 Book Combo ₹400 | Offer Me ₹250</label>
-        <label><input type="radio" name="All Price Details" value="Website Price" required>Website Price ₹4,000 | Offer Me ₹3,000</label>
-        <label><input type="radio" name="All Price Details" value="E-commerce Website" required>E-commerce Website ₹8,000 | Offer Me ₹6,000</label>
-        <label><input type="radio" name="All Price Details" value="Website on Google Search(SEO)" required> Website on Google Search (SEO) ₹2,000 | Offer Me ₹1,000</label>
-        <label><input type="radio" name="All Price Details" value="Other"> Other Service - Contact for Price</label>
-      </div>
-    </div>
-
-
-    <div class="box">
-      <label>Mobile Number <span>*</span></label>
-      <input type="tel" name="Mobile Number" placeholder="Your answer" autocomplete="tel" required>
-    </div>
-
-    <div class="box">
-      <label>WhatsApp Number<span>*</span></label>
-      <input type="tel" name="WhatsApp Number" placeholder="Your answer" autocomplete="tel" required>
-    </div>
-
-    <div class="box">
-      <label>Date of Birth<span>*</span></label>
-      <input type="date" name="Date of Birth" placeholder="Your answer" autocomplete="tel">
-    </div>
-
-    <div class="box">
-      <label>Gender<span>*</span></label>
-      <div class="radio">
-        <label><input type="radio" name="Gender" value="Male"> Male</label>
-        <label><input type="radio" name="Gender" value="Female"> Female</label>
-        <label><input type="radio" name="Gender" value="Other"> Other</label>
+        <label><input type="radio" name="All Price Details" value="1 Book Price" required> <span data-en="1 Book ₹250 | Offer Me ₹150" data-hi="1 किताब ₹250 | ऑफर में ₹150">1 Book ₹250 | Offer Me ₹150 </span></label>
+        <label><input type="radio" name="All Price Details" value="2 Book Price" required> <span data-en="2 Book Combo ₹400 | Offer Me ₹250" data-hi="2 किताब कॉम्बो ₹400 | ऑफर में ₹250">2 Book Combo ₹400 | Offer Me ₹250</span></label>
+        <label><input type="radio" name="All Price Details" value="Website Price" required><span data-en="Website Price ₹4,000 | Offer Me ₹3,000" data-hi="वेबसाइट की कीमत ₹4,000 | ऑफर में ₹3,000">Website Price ₹4,000 | Offer Me ₹3,000</span></label>
+        <label><input type="radio" name="All Price Details" value="E-commerce Website" required><span data-en="E-commerce Website ₹8,000 | Offer Me ₹6,000" data-hi="ई-कॉमर्स वेबसाइट ₹8,000 | ऑफर में ₹6,000">E-commerce Website ₹8,000 | Offer Me ₹6,000</span></label>
+        <label><input type="radio" name="All Price Details" value="Website on Google Search(SEO)" required> <span data-en="Website on Google Search (SEO) ₹2,000 | Offer Me ₹1,000" data-hi="गूगल सर्च पर वेबसाइट (SEO) ₹2,000 | ऑफर में ₹1,000">Website on Google Search (SEO) ₹2,000 | Offer Me ₹1,000</span></label>
+        <label><input type="radio" name="All Price Details" value="Other"> <span data-en="Other Service - Contact for Price" data-hi="अन्य सेवा - कीमत के लिए संपर्क करें">Other Service - Contact for Price</span></label>
       </div>
     </div>
 
     <div class="box">
-      <label>District <span>*</span></label>
-      <input type="text" name="District" placeholder="Your answer" required>
+      <label><span data-en="Mobile Number" data-hi="मोबाइल नंबर">Mobile Number</span> <span>*</span></label>
+      <input type="tel" name="Mobile Number" placeholder="Your answer" data-en-ph="Your answer" data-hi-ph="आपका उत्तर" autocomplete="tel" required>
     </div>
 
     <div class="box">
-      <label>College / School <span>*</span></label>
-      <input type="text" name="College / School" placeholder="Your answer" required>
+      <label><span data-en="WhatsApp Number" data-hi="व्हाट्सएप नंबर">WhatsApp Number</span><span>*</span></label>
+      <input type="tel" name="WhatsApp Number" placeholder="Your answer" data-en-ph="Your answer" data-hi-ph="आपका उत्तर" autocomplete="tel" required>
     </div>
 
     <div class="box">
-      <label>Passout / Present <span>*</span></label>
+      <label><span data-en="Date of Birth" data-hi="जन्म तिथि">Date of Birth</span><span>*</span></label>
+      <input type="date" name="Date of Birth" placeholder="Your answer" data-en-ph="Your answer" data-hi-ph="आपका उत्तर" autocomplete="tel">
+    </div>
+
+    <div class="box">
+      <label><span data-en="Gender" data-hi="लिंग">Gender</span><span>*</span></label>
       <div class="radio">
-        <label><input type="radio" name="Passout / Present" value="Passout" required> Passout</label>
-        <label><input type="radio" name="Passout / Present" value="Present / Studying"> Present / Studying</label>
+        <label><input type="radio" name="Gender" value="Male"> <span data-en="Male" data-hi="पुरुष">Male</span></label>
+        <label><input type="radio" name="Gender" value="Female"> <span data-en="Female" data-hi="महिला">Female</span></label>
+        <label><input type="radio" name="Gender" value="Other"> <span data-en="Other" data-hi="अन्य">Other</span></label>
       </div>
     </div>
 
     <div class="box">
-      <label>Your GitHub Link(Optional)</label>
-      <input type="url" name="GitHub Link" placeholder="Your answer">
+      <label><span data-en="District" data-hi="जिला">District</span> <span>*</span></label>
+      <input type="text" name="District" placeholder="Your answer" data-en-ph="Your answer" data-hi-ph="आपका उत्तर" required>
     </div>
 
     <div class="box">
-      <label>Your Project / Portfolio Link(Optional)</label>
-      <input type="url" name="Project / Portfolio Link" placeholder="Your answer">
+      <label><span data-en="College / School" data-hi="कॉलेज / स्कूल">College / School</span> <span>*</span></label>
+      <input type="text" name="College / School" placeholder="Your answer" data-en-ph="Your answer" data-hi-ph="आपका उत्तर" required>
     </div>
 
     <div class="box">
-      <label>Your LinkedIn Link</label>
-      <input type="url" name="LinkedIn Link" placeholder="Your answer">
+      <label><span data-en="Passout / Present" data-hi="पासआउट / अभी पढ़ रहे हैं">Passout / Present</span> <span>*</span></label>
+      <div class="radio">
+        <label><input type="radio" name="Passout / Present" value="Passout" required> <span data-en="Passout" data-hi="पासआउट">Passout</span></label>
+        <label><input type="radio" name="Passout / Present" value="Present / Studying"> <span data-en="Present / Studying" data-hi="अभी पढ़ रहे हैं">Present / Studying</span></label>
+      </div>
     </div>
 
     <div class="box">
-      <label>Message <span>*</span></label>
-      <textarea name="Message" placeholder="Your answer" rows="3" required></textarea>
+      <label><span data-en="Your GitHub Link(Optional)" data-hi="आपका GitHub लिंक (वैकल्पिक)">Your GitHub Link(Optional)</span></label>
+      <input type="url" name="GitHub Link" placeholder="Your answer" data-en-ph="Your answer" data-hi-ph="आपका उत्तर">
     </div>
 
-    <p class="note">A copy of your responses will be emailed to the address you provided.</p>
+    <div class="box">
+      <label><span data-en="Your Project / Portfolio Link(Optional)" data-hi="आपका प्रोजेक्ट / पोर्टफोलियो लिंक (वैकल्पिक)">Your Project / Portfolio Link(Optional)</span></label>
+      <input type="url" name="Project / Portfolio Link" placeholder="Your answer" data-en-ph="Your answer" data-hi-ph="आपका उत्तर">
+    </div>
+
+    <div class="box">
+      <label><span data-en="Your LinkedIn Link" data-hi="आपका LinkedIn लिंक">Your LinkedIn Link</span></label>
+      <input type="url" name="LinkedIn Link" placeholder="Your answer" data-en-ph="Your answer" data-hi-ph="आपका उत्तर">
+    </div>
+
+    <div class="box">
+      <label><span data-en="Message" data-hi="संदेश">Message</span> <span>*</span></label>
+      <textarea name="Message" placeholder="Your answer" data-en-ph="Your answer" data-hi-ph="आपका उत्तर" rows="3" required></textarea>
+    </div>
+
+    <p class="note" data-en="A copy of your responses will be emailed to the address you provided." data-hi="आपके जवाबों की एक प्रति आपके द्वारा दिए गए ईमेल पते पर भेजी जाएगी।">A copy of your responses will be emailed to the address you provided.</p>
 
     <div class="btn-row">
-      <button type="submit" class="submit-btn" id="submitBtn">Submit</button>
-      <button type="reset" class="clear-btn">Clear form</button>
+      <button type="submit" class="submit-btn" id="submitBtn" data-en="Submit" data-hi="जमा करें">Submit</button>
+      <button type="reset" class="clear-btn" data-en="Clear form" data-hi="फॉर्म साफ करें">Clear form</button>
     </div>
   </form>
 
   <div class="footer">
-    <h3>Connect With Me</h3>
-    <a href="mailto:hk955539@gmail.com">📧 Email</a>
-    <a href="https://instagram.com/Royal_himanshu_kumar_1013" target="_blank">📸 Instagram</a>
-    <a href="https://hk-tools.vercel.app/" target="_blank">🌐 Website</a>
+    <h3 data-en="Connect With Me" data-hi="मुझसे जुड़ें">Connect With Me</h3>
+    <a href="mailto:hk955539@gmail.com">📧 <span data-en="Email" data-hi="ईमेल">Email</span></a>
+    <a href="https://instagram.com/Royal_himanshu_kumar_1013" target="_blank">📸 <span data-en="Instagram" data-hi="इंस्टाग्राम">Instagram</span></a>
+    <a href="https://hk-tools.vercel.app/" target="_blank">🌐 <span data-en="Website" data-hi="वेबसाइट">Website</span></a>
     <a href="https://www.linkedin.com/in/himanshu-kumar-2b8418355" target="_blank">💼 LinkedIn</a>
-    <p>© 2026 - Himanshu Kumar Muzaffarpur Bihar | All Rights Reserved</p>
-    <p>Disclaimer: By submitting this form, you agree that your information will be used to contact you regarding your request.</p>
-    <p>Note: Please ensure that the information provided is accurate and complete. Incomplete or false information may result in delays or rejection of your submission.</p>
+    <p data-en="© 2026 - Himanshu Kumar Muzaffarpur Bihar | All Rights Reserved" data-hi="© 2026 - हिमांशु कुमार मुजफ्फरपुर बिहार | सर्वाधिकार सुरक्षित">© 2026 - Himanshu Kumar Muzaffarpur Bihar | All Rights Reserved</p>
+    <p data-en="Disclaimer: By submitting this form, you agree that your information will be used to contact you regarding your request." data-hi="अस्वीकरण: इस फॉर्म को जमा करके, आप सहमत हैं कि आपकी जानकारी का उपयोग आपके अनुरोध के संबंध में आपसे संपर्क करने के लिए किया जाएगा।">Disclaimer: By submitting this form, you agree that your information will be used to contact you regarding your request.</p>
+    <p data-en="Note: Please ensure that the information provided is accurate and complete. Incomplete or false information may result in delays or rejection of your submission." data-hi="नोट: कृपया सुनिश्चित करें कि दी गई जानकारी सही और पूरी है। अधूरी या गलत जानकारी से आपके आवेदन में देरी या अस्वीकृति हो सकती है।">Note: Please ensure that the information provided is accurate and complete. Incomplete or false information may result in delays or rejection of your submission.</p>
     <p>HK.SINGH PUBLICATIONS</p>
   </div>
 </div>
 
 <div id="success">
-  <h1>Thank You! Your Form Has Been Submitted Successfully.</h1>
-  <p>Please Wait, You Will Get A Reply Within 24 Hours.</p>
+  <h1 data-en="Thank You! Your Form Has Been Submitted Successfully." data-hi="धन्यवाद! आपका फॉर्म सफलतापूर्वक जमा हो गया है।">Thank You! Your Form Has Been Submitted Successfully.</h1>
+  <p data-en="Please Wait, You Will Get A Reply Within 24 Hours." data-hi="कृपया प्रतीक्षा करें, आपको 24 घंटे के अंदर जवाब मिलेगा।">Please Wait, You Will Get A Reply Within 24 Hours.</p>
   <p> HK.SINGH PUBLICATIONS | Founder </p>
-  <button type="button" class="btn" onclick="location.reload()">Submit Another Response</button>
+  <button type="button" class="btn" onclick="location.reload()" data-en="Submit Another Response" data-hi="एक और जवाब जमा करें">Submit Another Response</button>
 </div>
 
 <script>
+var currentLang = "en";
+function setLang(lang){
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.title = lang === "hi" ? "पंजीकरण और संपर्क फॉर्म | HK Singh Publications | Founder" : "Registration & Contact Form | HK Singh Publications | Founder";
+  document.querySelectorAll("[data-en]").forEach(function(el){
+    el.textContent = el.getAttribute("data-" + lang);
+  });
+  document.querySelectorAll("[data-en-ph]").forEach(function(el){
+    el.placeholder = el.getAttribute("data-" + lang + "-ph");
+  });
+  document.getElementById("enBtn").classList.toggle("active", lang === "en");
+  document.getElementById("hiBtn").classList.toggle("active", lang === "hi");
+}
 document.getElementById("myForm").addEventListener("submit", function(e){
   e.preventDefault();
   var btn = document.getElementById("submitBtn");
-  btn.textContent = "Sending...";
+  btn.textContent = currentLang === "hi" ? "भेजा जा रहा है..." : "Sending...";
   btn.disabled = true;
   var formData = new FormData(this);
   formData.append("_captcha", "false");
@@ -200,8 +221,8 @@ document.getElementById("myForm").addEventListener("submit", function(e){
     window.scrollTo(0,0);
   })
   .catch(function(){
-    alert("Something went wrong, please try again!");
-    btn.textContent = "Submit";
+    alert(currentLang === "hi" ? "कुछ गलत हो गया, कृपया फिर से कोशिश करें!" : "Something went wrong, please try again!");
+    btn.textContent = currentLang === "hi" ? "जमा करें" : "Submit";
     btn.disabled = false;
   });
 });
